@@ -1,0 +1,8 @@
+@import "bootstrap";
+@import "https://fonts.googleapis.com/css?family=Inter";
+
+@import "all.min.css";
+/*@import "color-margin.scss";*/
+@import "custom.css";
+@import "app.css";
+@import "guest/custom.css";

@@ -1,0 +1,64 @@
+
+.iti {
+    position: relative;
+    display: block;
+}
+
+
+.py-6 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+
+.separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.line {
+    flex: 1;
+    height: 1px;
+    background-color: #AAA;
+}
+
+.or {
+    margin: 0 10px;
+    color: #AAA;
+}
+.box-pink-border{
+    border: 2px solid rgb(219,39,119);
+    padding:10px 15px;
+    border-radius: 6px;
+}
+.text-pink-700{
+    color : rgb(219,39,119);
+}
+.btn-small{
+    padding: 0 8px;
+}
+.box-shadow{
+    box-shadow: -4px 5px 3px 1px #AAA;
+    border-radius: 40px;
+    word-break: break-all;
+}
+
+.nav-link > span {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap; /* Prevents wrapping onto a new line */
+}
+
+.sidebar-icon {
+    display: inline-flex; /* This will ensure the icon behaves as an inline element */
+    margin-right: 5px; /* Adjust as needed */
+} 
+
+.error{color:red;}
+
+.seller-note-text-div{
+    font-size:12px;
+    
+    padding:5px 10px;
+}

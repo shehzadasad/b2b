@@ -1,0 +1,319 @@
+{{-- Bill Summary --}}
+
+<div
+    class="col-12 mt-2 p-3 d-flex justify-content-lg-between justify-content-start flex-col flex-lg-row align-items-start">
+    <div class="col-12 col-lg-4 d-flex justify-content-start align-items-start flex-col">
+        <div class="w-100 d-flex justify-content-start align-items-start flex-col">
+            <div style="font-size: 18px;
+                                    font-weight: 600;
+                                    color:#19213D"
+                 class="w-100 text-start">
+                Buyer Information:
+            </div>
+            <div style="font-size: 12px;
+                                    font-weight: 600;
+                                    color:#344054"
+                 class="w-100 mt-2 text-start">
+                @if(!$invoice->customer->is_dummy)
+                {{ $invoice->customer_company->company_name ?? '' }}<br>
+                {{ $invoice->customer_company->addressSingle->short_address }}
+                , {{ $invoice->customer_company->addressSingle->city ?? '' }},
+                {{ $invoice->customer_company->addressSingle->state ?? '' }}
+                ,<br>{{ $invoice->customer_company->addressSingle->zip ?? '' }}
+                , {{ $invoice->customer_company->addressSingle->country ?? '' }}
+                @else
+                    {{ $invoice->customer->email ?? '' }}<br>
+                @endif
+            </div>
+            {{-- <div style="font-size: 12px;
+                font-weight: 600;
+                color:#344054"
+                class="w-100 mt-2 text-start">
+                jordanolivas@gmail.com
+            </div>
+            <div style="font-size: 12px;
+                font-weight: 600;
+                color:#344054"
+                class="w-100 mt-2 text-start">
+                2451 W. Grapevine Circle Suite 565 Grapevine, TX 76051
+            </div> --}}
+        </div>
+    </div>
+
+    <div
+        class="col-12 col-lg-4 mt-2 mt-lg-0 d-flex justify-content-start align-items-start flex-col">
+        <div class="w-100 d-flex justify-content-start align-items-start flex-col">
+            <div style="font-size: 18px;
+                                font-weight: 600;"
+                 class="w-100 text-start">
+                Details:
+            </div>
+            <div style="font-size: 12px;
+                                font-weight: 600;
+                                color:#344054"
+                 class="w-100 mt-2 text-start">
+                Creation Date :
+                {{ \Illuminate\Support\Carbon::parse($invoice->created_at)->format('Y-m-d') }}
+            </div>
+            <div style="font-size: 12px;
+                                font-weight: 600;
+                                color:#344054"
+                 class="w-100 mt-1 text-start">
+                Due Date :
+                {{ \Illuminate\Support\Carbon::parse($invoice->due_date)->format('Y-m-d') }}
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+{{-- Invoice Table --}}
+
+<div style="border-radius:12px;
+                       border: 0.6px solid #EBEFF6;
+                       background:  #FFF;
+                       box-shadow: 0px 2px 8px 0px rgba(25, 33, 61, 0.04), 0px 1px 3px 0px rgba(25, 33, 61, 0.05);"
+     class="w-100 p-3 mt-4 table-responsive">
+    <table class="table border-0 table-borderless">
+        <thead>
+        <tr class="border-bottom">
+            <th>
+                <span
+                    style="border-radius: 2px;
+                  @if(isset($invoice_template_json->accent_color) && !empty($invoice_template_json->accent_color))
+                        background: {{ $invoice_template_json->accent_color }};
+                        color:#fff;
+                        @else
+                        background: #FEE4E2;
+                        color:#19213D;
+                            @endif"
+                    class="p-2">
+                    Item
+                </span>
+            </th>
+            <th>
+                <span
+                    style="border-radius: 2px;
+             @if(isset($invoice_template_json->accent_color) && !empty($invoice_template_json->accent_color))
+                        background: {{ $invoice_template_json->accent_color }};
+                        color:#fff;
+                        @else
+                        background: #FEE4E2;
+                        color:#19213D;
+                            @endif"
+                    class="p-2">
+                    Quantity
+                </span>
+            </th>
+            <th>
+                <span
+                    style="border-radius: 2px;
+              @if(isset($invoice_template_json->accent_color) && !empty($invoice_template_json->accent_color))
+                        background: {{ $invoice_template_json->accent_color }};
+                        color:#fff;
+                        @else
+                        background: #FEE4E2;
+                        color:#19213D;
+                            @endif"
+                    class="p-2">
+                    Taxable
+                </span>
+            </th>
+            <th>
+                <span
+                    style="border-radius: 2px;
+             @if(isset($invoice_template_json->accent_color) && !empty($invoice_template_json->accent_color))
+                        background: {{ $invoice_template_json->accent_color }};
+                        color:#fff;
+                        @else
+                        background: #FEE4E2;
+                        color:#19213D;
+                            @endif"
+                    class="p-2">
+                    Price
+                </span>
+            </th>
+            <th>
+                <span
+                    style="border-radius: 2px;
+              @if(isset($invoice_template_json->accent_color) && !empty($invoice_template_json->accent_color))
+                        background: {{ $invoice_template_json->accent_color }};
+                        color:#fff;
+                        @else
+                        background: #FEE4E2;
+                        color:#19213D;
+                            @endif"
+                    class="p-2">
+                    Total
+                </span>
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        @php $sub_total=0; @endphp
+        @foreach ($invoice->items as $item)
+            <tr class="border-bottom">
+                <td style="color:#19213D;
+                                        font-size: 14px;
+                                        font-weight: 600;
+                                        width: 400pt"
+                    class="py-4">{{ $item->name }}</td>
+                <td style="color:#5D6481;
+                                        font-size: 14px;
+                                        font-weight: 400;"
+                    class="py-4">{{ $item->qty }}</td>
+                <td style="color:#5D6481;
+                                        font-size: 14px;
+                                        font-weight: 400;"
+                    class="py-4">{{ $item->is_taxable ? 'Yes' : 'No'}}
+                </td>
+                <td style="color:#5D6481;
+                                        font-size: 14px;
+                                        font-weight: 400;"
+                    class="py-4">{{ formatCurrency($item->price) }}</td>
+                <td style="color:#19213D;
+                                        font-size: 14px;
+                                        font-weight: 600;"
+                    class="py-4">{{ formatCurrency($item->price * $item->qty) }}</td>
+            </tr>
+            @php
+                $sub_total = $sub_total + ($item->price * $item->qty);
+            @endphp
+        @endforeach
+
+        </tbody>
+    </table>
+</div>
+
+<div
+    class="col-12 pt-3 pb-1 mt-2 d-flex justify-content-center justify-content-md-between align-items-start flex-md-row flex-col">
+    <div style="border-radius: 12px;
+                            border: 1px solid #D0D5DD;
+                            background: #FFF;"
+         class="col-12 py-3 px-4 col-md-6">
+        <div class="w-100 d-flex justify-content-start align-items-center flex-col">
+            <div class="w-100 d-flex justify-content-start align-items-center flex-col">
+                <div style="font-size: 18px;
+                                        font-weight: 600;
+                                        color:#19213D"
+                     class="w-100 text-start">
+                    Invoice Description:
+                </div>
+                <div style="font-size: 14px;
+                                        font-weight: 500;
+                                        color:#182230"
+                     class="w-100 mt-2 text-start">
+                    {{ $invoice->description ?? 'No description available!' }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="border-radius: 12px;
+     @if(isset($invoice_template_json->accent_color) && !empty($invoice_template_json->accent_color))
+                        background: {{ $invoice_template_json->accent_color }};
+                                                filter: drop-shadow(0px 0px 4px {{ $invoice_template_json->accent_color }});
+                            @else
+                              background:#FF007A;
+                                                      filter: drop-shadow(0px 0px 4px #FF007A);
+                            @endif
+
+                            "
+         class="col-12 py-3 mt-4 mt-md-0 px-4 col-md-5">
+        <div style="border-bottom: 0.6px solid rgba(255, 255, 255, 0.50);"
+             class="w-100 p-3 d-flex justify-content-between align-items-center flex-row">
+            <div
+                style="font-size: 14px;
+                                    font-weight: 600;
+                                    color:#fff">
+                Sub-Total
+            </div>
+            <div
+                style="font-size: 14px;
+                                    font-weight: 400;
+                                    color:#fff">
+                {{ formatCurrency($sub_total) }}
+            </div>
+        </div>
+
+
+        @php
+            $actual_total = $sub_total;
+                foreach ($invoice->invoice_fee_config as $inv_conf){
+                    if ($inv_conf->type == \App\Models\InvoiceOatfiFeeConfiguration::TYPE['discount']){
+
+                        $actual_total = $actual_total - $inv_conf->amount;
+        @endphp
+        <div style="border-bottom: 0.6px solid rgba(255, 255, 255, 0.50);"
+             class="w-100 p-3 d-flex justify-content-between align-items-center flex-row">
+            <div
+                style="font-size: 14px;
+                                font-weight: 600;
+                                color:#fff">
+                                Discount (
+    @if($inv_conf->applied_as == '$')
+        {{ $inv_conf->applied_as }}{{ $inv_conf->value }}
+    @else
+        {{ $inv_conf->value }}{{ $inv_conf->applied_as }}
+    @endif
+)
+
+            </div>
+            <div
+                style="font-size: 14px;
+                                font-weight: 400;
+                                color:#fff">
+
+                {{ formatCurrency($inv_conf->amount) }}
+            </div>
+        </div>
+        @php
+            }
+       }
+        @endphp
+
+        @php
+            foreach ($invoice->invoice_fee_config as $inv_conf){
+                if ($inv_conf->type == \App\Models\InvoiceOatfiFeeConfiguration::TYPE['tax'] || $inv_conf->type == \App\Models\InvoiceOatfiFeeConfiguration::TYPE['product_tax']){
+                     $actual_total = $actual_total + $inv_conf->amount;
+        @endphp
+        <div style="border-bottom: 0.6px solid rgba(255, 255, 255, 0.50);"
+             class="w-100 p-3 d-flex justify-content-between align-items-center flex-row">
+            <div
+                style="font-size: 14px;
+                                font-weight: 600;
+                                color:#fff">
+                Tax( {{$inv_conf->applied_as}}{{ $inv_conf->value }} )
+            </div>
+            <div
+                style="font-size: 14px;
+                                font-weight: 400;
+                                color:#fff">
+
+                {{ formatCurrency($inv_conf->amount) }}
+            </div>
+        </div>
+        @php
+            }
+       }
+        @endphp
+
+
+        <div class="w-100 py-4 px-3 d-flex justify-content-between align-items-center flex-row">
+            <div
+                style="font-size: 14px;
+                            font-weight: 600;
+                            color:#fff">
+                Total Amount
+            </div>
+            <div
+                style="font-size: 14px;
+                            font-weight: 400;
+                            color:#fff">
+                {{ formatCurrency($invoice->total_amount) }}
+            </div>
+        </div>
+    </div>
+</div>

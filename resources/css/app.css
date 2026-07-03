@@ -1,0 +1,291 @@
+@import "bootstrap";
+
+@import "all.min.css";
+@import "volt.css";
+/*@import "color-margin.scss";*/
+@import "custom.css";
+@import "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";
+@import "https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css";
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans&display=swap");
+
+html {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+.form-group input {
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    padding: 10px 14px;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    overflow: hidden;
+    color: #101828;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    outline: none;
+}
+
+.invoice-status {
+    padding: 2px 8px 2px 6px;
+    border-radius: 25px;
+}
+
+.invoice-paid {
+    background-color: #ecfdf3;
+    border: 1px solid #abefc6;
+    color: #067647;
+    font-weight: 500;
+}
+
+.invoice-pending {
+    border: 1px solid #f9dbaf;
+    background-color: #fef6ee;
+    color: #b93815;
+    font-weight: 500;
+}
+
+.invoice-settled {
+    background-color: #eff8ff;
+    border: 1px solid #b2ddff;
+    color: #175cd3;
+    font-weight: 500;
+}
+
+.invoice-rejected {
+    background-color: #fef3f2;
+    border: 1px solid #fecdca;
+    color: #b42318;
+    font-weight: 500;
+}
+
+.form-check-input:checked {
+    background-color: #17b26a !important;
+    border-color: #17b26a !important;
+}
+
+.label-checkbox {
+    font-size: 16px;
+    font-weight: 400;
+    color: #475467;
+}
+
+.label-checkbox-checked {
+    font-size: 16px;
+    font-weight: 500;
+    color: #c11574;
+    border: 1px solid #fcceee;
+    background: #fdf2fa;
+}
+
+.terms-a {
+    color: #FF007A;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.terms-add {
+    color: #FF007A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.terms-add:hover {
+    color: #FF007A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.terms-a:hover {
+    color: #FF007A;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.c-card-header {
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 600;
+    color: #101828;
+}
+
+.c-card-button {
+    border-radius: 8px;
+    border: 1px solid #FF007A;
+    background: #FF007A;
+    padding: 10px 14px;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+}
+
+.c-card-button-span {
+    margin-left: 5px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.add-seller {
+    color: #344054;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.add-seller-p {
+    color: #475467;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.add-seller-wrapper {
+    border-radius: 12px;
+    border: 1px solid #eaecf0;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    background: #fff;
+}
+
+.add-seller-wrapper-down {
+    padding: 24px;
+}
+
+.add-seller-form-label {
+    color: #344054;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.add-seller-form-control {
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid #d0d5dd;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    color: #667085;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    background: #fff;
+    line-height: 24px;
+}
+
+.add-seller-form-select {
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid #d0d5dd;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    color: #667085;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    cursor: pointer;
+}
+
+.add-seller-form-footer {
+    border-top: 1px solid #eaecf0;
+    background: #fff;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.add-seller-form-footer-content {
+    padding: 24px;
+}
+
+.add-seller-cancel-button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    color: #344054;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.add-seller-save-button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #FF007A;
+    background: #FF007A;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    color: #fff;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.sidebar-text-QP {
+    color: #000;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.sidebar .nav-item .nav-link {
+    color: #344054;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.nav-link:hover {
+    color: #fff;
+}
+
+.nav-item .active:active {
+    color: #FF007A;
+}
+
+.reject-button {
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    color: #344054;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.accept-button {
+    border-radius: 8px;
+    border: 1px solid #FF007A;
+    background: #FF007A;
+    box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    color: #fff;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.d-top-div {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #e2e4e9;
+    background: #fff;
+    box-shadow: 0px 1px 2px 0px rgba(228, 229, 231, 0.24);
+}
+
+.sub-section-text {
+    color: #525866;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+}
